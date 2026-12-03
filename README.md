@@ -2,6 +2,10 @@
 
 > A production-quality collaborative study platform for college students — with AI-assisted learning tools, real-time chat, video sessions, live coding rooms, mock interviews, and a gamified progress system.
 
+## 🌐 Live Demo
+
+🚀 **[Visit PeerConnect AI – Live Website](https://peerconnectai.netlify.app/)**
+
 ![PeerConnect AI](https://img.shields.io/badge/Version-1.0.0-brand)
 ![React](https://img.shields.io/badge/React-18-blue)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
@@ -55,15 +59,15 @@
 
 ## 📁 Project Structure
 
-```
+```text
 peerconnect/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── ui/              # Reusable UI (Button, Card, Avatar, Badge, Input, Modal)
-│   │   │   ├── layout/          # DashboardLayout, Sidebar, Topbar, AdminLayout
-│   │   │   ├── dashboard/       # StatCard, WeeklyAnalytics, Charts, QuickWidgets
-│   │   │   └── landing/         # Navbar, Hero, Features, Pricing, FAQ, Footer
+│   │   │   ├── ui/
+│   │   │   ├── layout/
+│   │   │   ├── dashboard/
+│   │   │   └── landing/
 │   │   ├── pages/
 │   │   │   ├── LandingPage.tsx
 │   │   │   ├── LoginPage.tsx
@@ -82,24 +86,24 @@ peerconnect/
 │   │   │   ├── LeaderboardPage.tsx
 │   │   │   ├── ProfilePage.tsx
 │   │   │   ├── SettingsPage.tsx
-│   │   │   └── admin/           # AdminDashboard, AdminUsers, AdminOtherPages
-│   │   ├── types/               # TypeScript interfaces
-│   │   ├── utils/               # helpers, cn, mockData
-│   │   ├── store/               # Auth store
-│   │   ├── styles/              # globals.css
-│   │   └── App.tsx              # Router config
+│   │   │   └── admin/
+│   │   ├── types/
+│   │   ├── utils/
+│   │   ├── store/
+│   │   ├── styles/
+│   │   └── App.tsx
 │   ├── tailwind.config.js
 │   ├── vite.config.ts
 │   └── package.json
 │
 └── backend/
     ├── src/
-    │   ├── models/              # All Mongoose schemas (User, Group, Session, Chat, Quiz, ...)
-    │   ├── controllers/         # auth.controller.ts, main.controller.ts
-    │   ├── routes/              # All API routes
-    │   ├── middleware/           # protect, authorize, errorHandler, asyncHandler
-    │   ├── socket/              # Socket.io real-time handlers
-    │   └── server.ts            # Express + Socket.io entry point
+    │   ├── models/
+    │   ├── controllers/
+    │   ├── routes/
+    │   ├── middleware/
+    │   ├── socket/
+    │   └── server.ts
     ├── .env.example
     ├── tsconfig.json
     └── package.json
@@ -128,48 +132,48 @@ peerconnect/
 ## 🔌 API Reference
 
 ### Auth
-```
+```http
 POST   /api/auth/register
 POST   /api/auth/login
-POST   /api/auth/logout              🔒
-GET    /api/auth/me                  🔒
+POST   /api/auth/logout
+GET    /api/auth/me
 POST   /api/auth/forgot-password
 PUT    /api/auth/reset-password/:token
-PUT    /api/auth/update-password     🔒
+PUT    /api/auth/update-password
 ```
 
 ### Users
-```
-GET    /api/users                    🔒
-GET    /api/users/find-partners      🔒
-GET    /api/users/:id                🔒
-PUT    /api/users/me                 🔒
+```http
+GET    /api/users
+GET    /api/users/find-partners
+GET    /api/users/:id
+PUT    /api/users/me
 ```
 
 ### Groups
-```
-GET    /api/groups                   🔒
-POST   /api/groups                   🔒
-POST   /api/groups/:id/join          🔒
-POST   /api/groups/:id/leave         🔒
+```http
+GET    /api/groups
+POST   /api/groups
+POST   /api/groups/:id/join
+POST   /api/groups/:id/leave
 ```
 
 ### Sessions, Resources, Quizzes, Interviews, Notifications, Leaderboard
-```
-GET/POST /api/sessions               🔒
-GET/POST /api/resources              🔒
-GET/POST /api/quizzes                🔒
-POST     /api/quizzes/:id/submit     🔒
-GET/POST /api/interviews             🔒
-GET/PUT  /api/notifications          🔒
-GET      /api/leaderboard            🔒
+```http
+GET/POST /api/sessions
+GET/POST /api/resources
+GET/POST /api/quizzes
+POST     /api/quizzes/:id/submit
+GET/POST /api/interviews
+GET/PUT  /api/notifications
+GET      /api/leaderboard
 ```
 
 ### Admin
-```
-GET    /api/admin/stats              🔒 admin
-GET    /api/admin/users              🔒 admin
-PUT    /api/admin/users/:id/ban      🔒 admin
+```http
+GET    /api/admin/stats
+GET    /api/admin/users
+PUT    /api/admin/users/:id/ban
 ```
 
 🔒 = Requires Bearer JWT token
@@ -184,6 +188,7 @@ PUT    /api/admin/users/:id/ban      🔒 admin
 - npm or yarn
 
 ### 1. Clone and install
+
 ```bash
 # Frontend
 cd peerconnect/frontend
@@ -195,45 +200,50 @@ npm install
 ```
 
 ### 2. Configure backend environment
+
 ```bash
 cp .env.example .env
-# Edit .env with your MongoDB URI, JWT secret, Cloudinary keys
 ```
 
+Edit `.env` with your MongoDB URI, JWT secret, and Cloudinary keys.
+
 ### 3. Run in development
+
 ```bash
 # Terminal 1 — Backend
 cd backend
-npm run dev          # runs on http://localhost:5000
+npm run dev
 
 # Terminal 2 — Frontend
 cd frontend
-npm run dev          # runs on http://localhost:3000
+npm run dev
 ```
 
 ---
 
 ## ☁️ Deployment
 
-### Frontend → Vercel
-```bash
-cd frontend
-npm run build
-# Push to GitHub → connect repo to Vercel → auto-deploy
-# Set VITE_API_URL env var to your Render backend URL
-```
+### Frontend → Netlify
+
+1. Connect your GitHub repository to Netlify.
+2. Set the base directory to `frontend`.
+3. Set the build command to `npm run build`.
+4. Set the publish directory to `dist`.
+5. Configure `VITE_API_URL` with your deployed backend URL.
 
 ### Backend → Render
-1. Create new **Web Service** on Render
-2. Connect your GitHub repo, set root dir to `backend/`
-3. Build command: `npm install && npm run build`
-4. Start command: `node dist/server.js`
-5. Add all environment variables from `.env.example`
+
+1. Create a new **Web Service** on Render.
+2. Connect your GitHub repository and set root directory to `backend/`.
+3. Build command: `npm install && npm run build`.
+4. Start command: `node dist/server.js`.
+5. Add all environment variables from `.env.example`.
 
 ### Database → MongoDB Atlas
-1. Create a free M0 cluster at mongodb.com/atlas
-2. Create database user and whitelist `0.0.0.0/0` for Render
-3. Copy the connection string into your `MONGODB_URI` env var
+
+1. Create a free M0 cluster.
+2. Create a database user and configure network access.
+3. Copy the connection string into your `MONGODB_URI` environment variable.
 
 ---
 
@@ -243,7 +253,7 @@ npm run build
 - ✅ Password hashing with bcrypt (12 rounds)
 - ✅ Express Helmet (security headers)
 - ✅ CORS configuration
-- ✅ Rate limiting (200 req / 15 min per IP)
+- ✅ Rate limiting (200 requests / 15 min per IP)
 - ✅ Input validation with express-validator
 - ✅ Role-based access control (student / mentor / admin)
 - ✅ Protected admin routes
@@ -280,7 +290,7 @@ npm run build
 
 ## 🧱 ER Diagram (Simplified)
 
-```
+```text
 User ──── many ──── StudyGroup (through members[])
 User ──── many ──── Session (host + participants[])
 User ──── many ──── Message (sender)
